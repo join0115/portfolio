@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>횡단보도 위험도 판단 시스템 | 조원근</title>
+<meta name="description" content="탑뷰 CCTV 영상에서 보행자와 차량을 추적해 위험도를 0~4단계로 계산하는 시스템. YOLO 커스텀 학습과 ByteTrack 추적.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="detail.css">
+<script>
+  // 페이지가 그려지기 전에 테마를 정해 화면 깜빡임을 막습니다.
+  (function(){var s=localStorage.getItem('theme');
+   if(s){document.documentElement.dataset.theme=s;}
+   else if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}})();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="back" href="../index.html#projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      프로젝트 목록으로
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="밝은 테마와 어두운 테마 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap head">
+  <div class="tags">
+    <span class="tag">개인 프로젝트</span>
+  </div>
+
+  <h1>횡단보도 위험도 판단 시스템</h1>
+
+  <p class="lead">
+    위에서 내려다보는 CCTV 영상으로 횡단보도 위 보행자와 차량을 추적해,
+    지금 이 횡단보도가 얼마나 위험한 상태인지 0~4단계로 매겨 실시간으로 보여줍니다.
+  </p>
+
+  <!-- GitHub 저장소를 만드시면 아래 주석을 풀고 주소를 넣으세요
+  <div class="link-row">
+    <a class="link-btn" href="https://github.com/join0115/저장소이름" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  -->
+</div>
+
+<div class="gallery">
+  <figure>
+    <a href="../assets/crosswalk-demo.png" target="_blank" rel="noopener">
+      <img src="../assets/crosswalk-demo.png" alt="횡단보도 영상 위에 보행자와 차량이 상자로 표시되고 좌측 상단에 위험도가 나타난 실행 화면" loading="lazy"></a>
+    <figcaption>실행 화면 — 좌측 상단에 위험도, 우측에 인원·차량·세부 점수</figcaption>
+  </figure>
+</div>
+
+<main>
+
+<section class="wrap reveal">
+  <h2>왜 만들었나</h2>
+  <p>
+    횡단보도 사고는 "차가 오는데 사람이 건너기 시작하는" 짧은 순간에 일어납니다.
+    그런데 신호등은 사람이 얼마나 기다렸는지, 차가 얼마나 빨리 다가오는지를 모릅니다.
+    정해진 시간에 맞춰 색만 바뀔 뿐입니다.
+  </p>
+  <p>
+    <strong>카메라가 보고 있으면 그 순간을 미리 알 수 있지 않을까</strong>에서 시작한 프로젝트입니다.
+    보행자가 기다린 시간과 차량의 접근 상황을 함께 계산해 위험도를 매기고,
+    나중에는 이 값으로 신호를 조절하거나 경고를 주는 것까지 목표로 잡았습니다.
+  </p>
+</section>
+
+<section class="wrap reveal">
+  <h2>프로젝트 정보</h2>
+  <dl class="info">
+    <div class="info-row"><dt>구분</dt><dd>개인 프로젝트</dd></div>
+    <div class="info-row"><dt>인원</dt><dd>1명</dd></div>
+    <div class="info-row"><dt>담당</dt><dd>전 과정 단독 설계·구현</dd></div>
+    <div class="info-row"><dt>기술</dt><dd>
+      <div class="chips">
+        <span class="chip">YOLO11</span><span class="chip">ByteTrack</span>
+        <span class="chip">Ultralytics</span><span class="chip">OpenCV</span>
+        <span class="chip">Python</span>
+      </div>
+    </dd></div>
+  </dl>
+</section>
+
+<section class="wrap reveal">
+  <h2>처리 흐름</h2>
+  <p>영상 한 프레임이 들어오면 아래 순서로 처리됩니다.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 190" role="img" aria-label="영상 입력부터 위험도 표시까지의 처리 순서도">
+      <defs>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <g fill="none" stroke="var(--line)" stroke-width="1.5">
+        <rect x="10"  y="20" width="150" height="52" rx="10"/>
+        <rect x="196" y="20" width="150" height="52" rx="10"/>
+        <rect x="382" y="20" width="150" height="52" rx="10"/>
+        <rect x="10"  y="118" width="150" height="52" rx="10"/>
+        <rect x="196" y="118" width="150" height="52" rx="10"/>
+        <rect x="382" y="118" width="150" height="52" rx="10"/>
+      </g>
+
+      <g fill="var(--text-sub)" font-size="12" text-anchor="middle">
+        <text x="85"  y="42">첫 프레임에서</text><text x="85"  y="60">횡단보도 자동 탐지</text>
+        <text x="271" y="42">차량 구역(ROI)</text><text x="271" y="60">지정</text>
+        <text x="457" y="42">사람·차량</text><text x="457" y="60">탐지 후 추적</text>
+        <text x="85"  y="140">보행자</text><text x="85"  y="158">대기 판단</text>
+        <text x="271" y="140">차량 속도·감속</text><text x="271" y="158">접근 판단</text>
+        <text x="457" y="140">위험도 합산 후</text><text x="457" y="158">화면 표시</text>
+      </g>
+
+      <g stroke="var(--accent)" stroke-width="1.6" fill="none">
+        <path d="M164 46 H192" marker-end="url(#ah2)"/>
+        <path d="M350 46 H378" marker-end="url(#ah2)"/>
+        <path d="M457 76 V92 H85 V114" marker-end="url(#ah2)"/>
+        <path d="M164 144 H192" marker-end="url(#ah2)"/>
+        <path d="M350 144 H378" marker-end="url(#ah2)"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <h2>주요 기능 개발</h2>
+
+  <h3>횡단보도 자동 탐지</h3>
+  <p>
+    횡단보도만 인식하도록 <strong>따로 학습시킨 YOLO 모델</strong>을 써서,
+    영상의 첫 프레임에서 횡단보도 위치를 자동으로 잡습니다.
+    사람과 차량은 기본 모델(YOLO11)이 맡고, 횡단보도는 커스텀 모델이 맡는 구조입니다.
+  </p>
+
+  <h3>같은 대상 이어붙이기</h3>
+  <p>
+    탐지만으로는 프레임마다 상자만 나올 뿐, 그게 아까 그 사람인지 알 수 없습니다.
+    보행자가 <strong>얼마나 오래 기다렸는지</strong>를 재려면 같은 사람을 계속 따라가야 해서
+    ByteTrack으로 추적을 붙였습니다. 차량 속도도 같은 차를 이어봐야 계산할 수 있습니다.
+  </p>
+
+  <h3>위험도 점수 계산</h3>
+  <p>
+    보행자 쪽에서는 횡단 중인지 대기 중인지와 기다린 시간을,
+    차량 쪽에서는 속도·감속 여부·횡단보도로 접근 중인지를 각각 점수로 만듭니다.
+    이 값들을 합쳐 최종 위험도를 0~4단계로 매기고 화면에 표시합니다.
+  </p>
+
+  <h3>역할별 파일 분리</h3>
+  <p>
+    탐지, 구역 설정, 대기 판단, 속도 계산, 위험도 산출, 화면 표시를 각각 다른 파일로 나눴습니다.
+    위험도 계산 기준을 바꿔보고 싶을 때 그 파일만 열면 되도록 하기 위해서입니다.
+  </p>
+
+  <dl class="info" style="margin-top:18px">
+    <div class="info-row"><dt><code>detector.py</code></dt><dd>횡단보도 탐지 + 객체 탐지·추적 (YOLO)</dd></div>
+    <div class="info-row"><dt><code>roi_manager.py</code></dt><dd>구역(ROI) 정의 및 마우스 설정</dd></div>
+    <div class="info-row"><dt><code>wait_tracker.py</code></dt><dd>보행자 대기 판단</dd></div>
+    <div class="info-row"><dt><code>speed_tracker.py</code></dt><dd>차량 속도·접근 판단</dd></div>
+    <div class="info-row"><dt><code>risk_service.py</code></dt><dd>위험도 점수 계산</dd></div>
+    <div class="info-row"><dt><code>visualizer.py</code></dt><dd>화면 표시</dd></div>
+  </dl>
+</section>
+
+<section class="wrap reveal">
+  <h2>아직 남은 과제</h2>
+  <p>지금 상태에서 부족한 점을 그대로 적습니다.</p>
+
+  <article class="trouble">
+    <h3>신호등 상태가 아직 반영되지 않습니다</h3>
+    <p>
+      위험도 계산 함수는 신호등 상태를 받을 수 있게 자리는 만들어 뒀지만,
+      실제로 그 값을 쓰는 로직은 아직 비어 있습니다.
+      신호등 하드웨어를 연결하는 부분도 들어가 있지 않습니다.
+      위험도로 신호를 조절한다는 원래 목표까지 가려면 여기부터 채워야 합니다.
+    </p>
+  </article>
+
+  <article class="trouble">
+    <h3>속도 값이 아직 실제 속도가 아닙니다</h3>
+    <p>
+      화면의 픽셀 거리를 실제 미터로 바꾸는 값을 실측 없이 임의로 넣어 두었습니다.
+      그래서 화면에 뜨는 km/h는 <strong>지금은 참고용</strong>입니다.
+      카메라를 실제로 설치한 뒤 기준 거리를 재서 보정해야 의미 있는 숫자가 됩니다.
+    </p>
+  </article>
+
+  <article class="trouble">
+    <h3>영상 파일만 넣을 수 있습니다</h3>
+    <p>
+      저장된 영상으로만 돌릴 수 있고, 웹캠이나 CCTV 실시간 스트림을 받는 경로는 아직 없습니다.
+      실제 현장에서 쓰려면 반드시 필요한 부분입니다.
+    </p>
+  </article>
+
+  <div class="note">
+    <p>
+      테스트에 쓴 영상은 사람 얼굴이 그대로 나오는 CCTV 성격의 영상이라
+      <strong>초상권 문제로 저장소에 넣지 않았습니다.</strong>
+      학습시킨 횡단보도 모델 가중치도 따로 보관하고 있습니다.
+    </p>
+  </div>
+</section>
+
+<div class="wrap pagenav">
+  <a class="link-btn" href="cook-vision.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    이전 — 시각장애인용 요리 보조 안경
+  </a>
+  <a class="link-btn" href="../index.html#projects">
+    프로젝트 목록으로
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 조원근 (Jo Won Geun)</div>
+</footer>
+
+<script src="detail.js"></script>
+</body>
+</html>

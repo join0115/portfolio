@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시각장애인용 요리 보조 안경 | 조원근</title>
+<meta name="description" content="카메라로 조리대 위 재료를 인식해 손 기준 몇 시 방향에 있는지 음성으로 알려주는 웨어러블 장치. YOLOv5 커스텀 학습과 Jetson↔Pi 소켓 통신, Fusion 360 프레임 설계.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="detail.css">
+<script>
+  // 페이지가 그려지기 전에 테마를 정해 화면 깜빡임을 막습니다.
+  (function(){var s=localStorage.getItem('theme');
+   if(s){document.documentElement.dataset.theme=s;}
+   else if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}})();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="back" href="../index.html#projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      프로젝트 목록으로
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="밝은 테마와 어두운 테마 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap head">
+  <div class="tags">
+    <span class="tag">캡스톤 디자인</span>
+    <span class="tag gray">졸업작품</span>
+    <span class="tag gray">특허 출원</span>
+  </div>
+
+  <h1>시각장애인용 요리 보조 안경</h1>
+
+  <p class="lead">
+    안경에 달린 카메라로 조리대 위 재료를 인식하고, "빵 어디 있어?"라고 물으면
+    손을 기준으로 몇 시 방향에 있는지 음성으로 알려주는 장치입니다.
+  </p>
+
+  <div class="link-row">
+    <a class="link-btn" href="https://github.com/join0115/Cook-Vision" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      GitHub
+    </a>
+  </div>
+</div>
+
+<div class="gallery">
+  <figure>
+    <a href="../assets/live-detection-demo.png" target="_blank" rel="noopener">
+      <img src="../assets/live-detection-demo.png" alt="Jetson Nano 화면에 재료가 실시간으로 탐지되어 사각형으로 표시된 모습" loading="lazy"></a>
+    <figcaption>Jetson Nano에서 실시간으로 재료를 탐지하는 화면</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/live-detection-eggs.png" target="_blank" rel="noopener">
+      <img src="../assets/live-detection-eggs.png" alt="달걀프라이와 계란이 파란 상자로 탐지되고, 아래 터미널에 '있는 재료: Eggs, FriedEggs'가 반복 출력되는 화면" loading="lazy"></a>
+    <figcaption>달걀프라이 0.93으로 탐지 — 아래 터미널에 인식된 재료가 계속 출력됩니다</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/yolo-train-batch.jpg" target="_blank" rel="noopener">
+      <img src="../assets/yolo-train-batch.jpg" alt="YOLOv5 학습에 사용된 재료 이미지 배치" loading="lazy"></a>
+    <figcaption>직접 모아 라벨링한 학습 데이터 배치</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/yolo-val-batch-labels.jpg" target="_blank" rel="noopener">
+      <img src="../assets/yolo-val-batch-labels.jpg" alt="YOLOv5 검증 배치의 라벨링 결과" loading="lazy"></a>
+    <figcaption>검증 배치 — 라벨과 예측 비교</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/render-isometric.png" target="_blank" rel="noopener">
+      <img src="../assets/render-isometric.png" alt="Fusion 360으로 설계한 안경 프레임의 아이소메트릭 렌더" loading="lazy"></a>
+    <figcaption>Fusion 360 프레임 설계 — 아이소메트릭</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/render-exploded-view.png" target="_blank" rel="noopener">
+      <img src="../assets/render-exploded-view.png" alt="안경 프레임 부품이 분리되어 배치된 분해도 렌더" loading="lazy"></a>
+    <figcaption>부품 분해도</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/hardware-3d-print-1.jpg" target="_blank" rel="noopener">
+      <img src="../assets/hardware-3d-print-1.jpg" alt="3D 프린터로 출력한 안경 프레임 실물" loading="lazy"></a>
+    <figcaption>3D 프린터로 출력한 실물</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/hardware-3d-print-2.jpg" target="_blank" rel="noopener">
+      <img src="../assets/hardware-3d-print-2.jpg" alt="카메라를 장착한 안경 프레임 실물" loading="lazy"></a>
+    <figcaption>카메라를 장착한 모습</figcaption>
+  </figure>
+</div>
+
+<main>
+
+<section class="wrap reveal">
+  <h2>왜 만들었나</h2>
+  <p>
+    시각장애인이 요리할 때 가장 막히는 지점은 조리 과정 자체가 아니라
+    <strong>재료가 어디 있는지 모른다는 것</strong>이었습니다. 매번 손으로 더듬어 찾거나
+    다른 사람에게 물어봐야 했습니다.
+  </p>
+  <p>
+    그래서 조리대를 대신 봐주는 장치를 만들기로 했습니다.
+    카메라가 재료와 사용자의 손을 함께 인식하고, 사용자가 음성으로 물으면
+    손을 기준으로 재료가 몇 시 방향에 있는지 알려주는 방식입니다.
+    "왼쪽"이나 "앞쪽" 대신 시계 방향을 쓴 이유는, 손을 기준으로 삼으면
+    사용자가 자세를 바꿔도 안내가 어긋나지 않기 때문입니다.
+  </p>
+</section>
+
+<section class="wrap reveal">
+  <h2>프로젝트 정보</h2>
+  <dl class="info">
+    <div class="info-row"><dt>구분</dt><dd>대학교 졸업작품 (캡스톤 디자인)</dd></div>
+    <div class="info-row"><dt>인원</dt><dd>4명 — 베트남에서 온 팀원 2명 포함</dd></div>
+    <div class="info-row"><dt>담당</dt><dd>YOLOv5 커스텀 학습 · 보드 간 통신 구조 설계 · 안경 프레임 3D 모델링과 출력</dd></div>
+    <div class="info-row"><dt>결과</dt><dd>특허 출원</dd></div>
+    <div class="info-row"><dt>기술</dt><dd>
+      <div class="chips">
+        <span class="chip">YOLOv5</span><span class="chip">PyTorch</span>
+        <span class="chip">OpenCV</span><span class="chip">Google Cloud STT</span>
+        <span class="chip">Porcupine</span><span class="chip">espeak-ng</span>
+        <span class="chip">Python Socket</span><span class="chip">Jetson Nano</span>
+        <span class="chip">Raspberry Pi</span><span class="chip">motionEye</span>
+        <span class="chip">Fusion 360</span>
+      </div>
+    </dd></div>
+  </dl>
+</section>
+
+<section class="wrap reveal">
+  <h2>시스템 구성</h2>
+  <p>
+    보드를 두 개로 나눴습니다. 사용자가 <strong>머리에 쓰는 쪽은 가볍게</strong> 두고,
+    무거운 연산은 따로 빼기 위해서입니다. 라즈베리파이는 카메라와 마이크·스피커를 맡아
+    안경에 붙고, YOLOv5 추론만 젯슨나노가 전담합니다. 젯슨은 가방에 넣어 둘 수 있습니다.
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 250" role="img" aria-label="라즈베리파이가 영상을 송출하고 젯슨나노가 탐지 결과를 응답하는 구조도">
+      <g fill="none" stroke="var(--line)" stroke-width="1.5">
+        <rect x="14" y="30" width="250" height="190" rx="12"/>
+        <rect x="436" y="30" width="250" height="190" rx="12"/>
+      </g>
+
+      <text x="34" y="58" fill="var(--accent)" font-size="13" font-weight="700">Raspberry Pi — 안경 쪽</text>
+      <g fill="var(--text-sub)" font-size="12.5">
+        <text x="34" y="86">· 카메라로 영상 캡처</text>
+        <text x="34" y="110">· motionEye로 MJPEG 송출</text>
+        <text x="34" y="134">· 마이크 입력 · 음성 인식</text>
+        <text x="34" y="158">· 안내 음성 재생</text>
+      </g>
+      <text x="34" y="196" fill="var(--text-dim)" font-size="11.5" font-family="monospace">소켓 클라이언트</text>
+
+      <text x="456" y="58" fill="var(--accent)" font-size="13" font-weight="700">Jetson Nano — 연산 쪽</text>
+      <g fill="var(--text-sub)" font-size="12.5">
+        <text x="456" y="86">· 스트림을 받아 YOLOv5 추론</text>
+        <text x="456" y="110">· 재료 7종 + 손 탐지</text>
+        <text x="456" y="134">· 손 기준 시계 방향 계산</text>
+      </g>
+      <text x="456" y="196" fill="var(--text-dim)" font-size="11.5" font-family="monospace">소켓 서버 :65432</text>
+
+      <g stroke="var(--accent)" stroke-width="1.6" fill="none">
+        <path d="M268 92 H432" marker-end="url(#ah)"/>
+        <path d="M432 168 H268" marker-end="url(#ah)"/>
+      </g>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <text x="350" y="84" fill="var(--text-dim)" font-size="11.5" text-anchor="middle">MJPEG 스트림 :8081</text>
+      <text x="350" y="188" fill="var(--text-dim)" font-size="11.5" text-anchor="middle">재료 있음/없음 + n시 방향</text>
+      <text x="350" y="126" fill="var(--text-dim)" font-size="11.5" text-anchor="middle">재료명 요청</text>
+    </svg>
+  </div>
+
+  <p>
+    같은 라즈베리파이가 영상 송출과 음성 처리를 동시에 맡는 구조라,
+    젯슨 쪽 설정에서 카메라 주소는 실제로는 라즈베리파이를 가리켜야 했습니다.
+    처음에 이걸 헷갈려 한참 헤맸습니다.
+  </p>
+</section>
+
+<section class="wrap reveal">
+  <h2>주요 기능 개발</h2>
+
+  <h3>재료 인식 모델 학습</h3>
+  <p>
+    빵·치즈·계란·달걀프라이·햄·양상추·토마토 7종과 <strong>사람의 손</strong>을 함께 인식하도록
+    YOLOv5를 커스텀 학습시켰습니다. 방향을 계산하려면 재료뿐 아니라 기준점이 되는 손도
+    같은 모델이 잡아줘야 했기 때문입니다. 학습 이미지는 직접 촬영해 라벨링했습니다.
+  </p>
+
+  <h3>손 기준 시계 방향 계산</h3>
+  <p>
+    손의 중심과 재료의 중심을 잇는 각도를 구해 12등분한 뒤, 몇 시 방향인지로 바꿉니다.
+    사용자는 "빵이 2시 방향에 있습니다"라는 안내를 듣게 됩니다.
+  </p>
+
+  <h3>보드 간 통신 프로토콜</h3>
+  <p>
+    젯슨을 소켓 서버로, 라즈베리파이를 클라이언트로 두고 TCP로 연결했습니다.
+    파이가 인식한 재료명을 보내면 젯슨이 탐지 후 "있음/없음"과 방향을 응답합니다.
+    영상 스트림과 명령 채널을 분리해, 무거운 영상 처리가 음성 응답을 막지 않도록 했습니다.
+  </p>
+
+  <h3>음성 입출력</h3>
+  <p>
+    Porcupine으로 웨이크워드를 감지하고, Google Cloud STT로 사용자의 말을 글자로 바꿉니다.
+    안내는 미리 녹음해 둔 음성과 espeak-ng를 함께 썼습니다.
+  </p>
+
+  <h3>안경 프레임 설계와 출력</h3>
+  <p>
+    시중에 파는 안경에는 카메라와 배선을 붙일 자리가 없었습니다.
+    Fusion 360으로 프레임을 직접 설계해 3D 프린터로 출력했습니다.
+    소프트웨어에서 막힌 문제를 하드웨어를 바꿔서 푼 경우였습니다.
+  </p>
+</section>
+
+<section class="wrap reveal">
+  <h2>트러블슈팅 경험</h2>
+
+  <article class="trouble">
+    <h3>12시 방향만 한 번도 인식되지 않던 문제</h3>
+    <dl>
+      <dt>문제</dt>
+      <dd>
+        다른 방향은 잘 나오는데 재료가 바로 위에 있을 때만 안내가 나오지 않았습니다.
+        어떤 때는 아예 오류가 나며 멈추기도 했습니다.
+      </dd>
+
+      <dt>원인</dt>
+      <dd>
+        각도 범위를 이렇게 한 줄로 붙여 쓴 것이 원인이었습니다.
+        <pre><code>if 345 &lt;= angle &lt; 15:
+    direction = "12"</code></pre>
+        파이썬은 이 식을 <code>(345 &lt;= angle) and (angle &lt; 15)</code>로 해석합니다.
+        각도는 0~360 사이 값이라 두 조건을 동시에 만족하는 값이 존재하지 않습니다.
+        즉 이 분기는 <strong>한 번도 실행되지 않는 죽은 코드</strong>였습니다.
+        게다가 345~360이나 0~15 구간에서는 <code>direction</code> 변수 자체가 만들어지지 않아,
+        뒤 코드에서 <code>NameError</code>가 나며 멈춘 것이었습니다.
+      </dd>
+
+      <dt class="solve">해결</dt>
+      <dd>
+        0도를 넘어가는 구간이라는 걸 알아채고 조건을 나눠 썼습니다.
+        <pre><code>if angle &gt;= 345 or angle &lt; 15:
+    direction = "12"</code></pre>
+      </dd>
+
+      <dt>배운 점</dt>
+      <dd>
+        문법 오류가 아니라 <strong>조용히 아무 일도 하지 않는 코드</strong>가 더 찾기 어렵습니다.
+        원을 다룰 때 0도를 지나는 구간은 늘 따로 생각해야 한다는 걸 이때 알았습니다.
+      </dd>
+    </dl>
+  </article>
+
+  <article class="trouble">
+    <h3>웨이크워드까지 붙인 버전이 아예 연결되지 않던 문제</h3>
+    <dl>
+      <dt>문제</dt>
+      <dd>
+        웨이크워드 감지부터 응답까지 한 번에 처리하는 발전된 버전을 만들었는데,
+        실행하면 양쪽 다 아무 반응 없이 멈춰 있기만 했습니다.
+      </dd>
+
+      <dt>원인</dt>
+      <dd>
+        구조를 그려보고 나서야 알았습니다. 젯슨 쪽은 원래 소켓 <strong>서버</strong>였는데,
+        새로 만든 파이 쪽 코드도 <strong>서버</strong>로 열려 있었습니다.
+        둘 다 "누가 접속해 오기를 기다리는" 상태라 서로에게 말을 걸 수가 없었습니다.
+        한쪽은 반드시 클라이언트여야 한다는 걸 놓친 것이었습니다.
+      </dd>
+
+      <dt class="solve">해결</dt>
+      <dd>
+        기존에 동작이 확인된 조합(젯슨=서버, 파이=클라이언트)을 정식 구조로 확정했습니다.
+        다만 학기가 끝나 새 버전을 클라이언트로 다시 만들지는 못했습니다.
+      </dd>
+
+      <dt>배운 점</dt>
+      <dd>
+        코드를 읽기 전에 <strong>누가 부르고 누가 받는지 먼저 그려봐야</strong> 한다는 걸 배웠습니다.
+        이 문제가 결국 전체 통합이 끝나지 못한 가장 큰 이유였습니다.
+      </dd>
+    </dl>
+  </article>
+</section>
+
+<section class="wrap reveal">
+  <h2>완성하지 못한 부분</h2>
+  <div class="note">
+    <p>
+      요소 기술은 각각 실제 기기에서 동작을 확인했습니다.
+      YOLOv5 재료·손 탐지, 손 기준 방향 계산, Google STT 음성 명령 인식,
+      Porcupine 웨이크워드 감지, TCP 소켓 통신, 안내 음성 재생까지 여섯 가지입니다.
+    </p>
+    <p>
+      하지만 이것들을 <strong>하나의 자동 실행 파이프라인으로 묶는 마지막 단계</strong>는
+      끝내지 못한 채 학기가 끝났습니다. 위에 적은 소켓 구조 문제가 가장 큰 이유였고,
+      음성 파일 경로가 코드와 실제 폴더에서 서로 다른 문제도 남아 있었습니다.
+    </p>
+    <p>
+      개별 기능이 되는 것과 하나의 제품으로 도는 것은 전혀 다른 일이라는 걸
+      이 프로젝트에서 배웠습니다. 지금 다시 만든다면 통합부터 잡아놓고
+      기능을 하나씩 채워 넣는 순서로 가겠습니다.
+    </p>
+  </div>
+</section>
+
+<div class="wrap pagenav">
+  <a class="link-btn" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    프로젝트 목록으로
+  </a>
+  <a class="link-btn" href="smart-crosswalk.html">
+    다음 — 횡단보도 위험도 판단
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 조원근 (Jo Won Geun)</div>
+</footer>
+
+<script src="detail.js"></script>
+</body>
+</html>

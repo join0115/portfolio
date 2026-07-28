@@ -1,0 +1,19 @@
+# 백업 파일 — 내 컴퓨터에만 두고 웹에는 올리지 않습니다
+*.bak
+*.bak2
+*.bak3
+*.bak4
+*.bak*
+
+# 예전에 만들었던 다른 디자인 버전 — 보관용
+portfolio-slide.html
+portfolio-split.html
+
+# 작업용 메모 — 공개할 내용이 아닙니다
+portfolio-spec.md
+notion-content.md
+
+# 운영체제가 자동으로 만드는 파일
+Thumbs.db
+desktop.ini
+.DS_Store
