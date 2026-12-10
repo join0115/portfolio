@@ -205,6 +205,8 @@ section { padding: 56px 0; }
   background: var(--blue-soft); font-size: .93rem;
 }
 .how b { color: var(--ink); }
+.how ol { margin: 10px 0 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.how li::marker { color: var(--dim); font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
 /* 나머지 프로젝트는 한 줄씩 */
@@ -380,12 +382,17 @@ footer { padding: 32px 0 48px; color: var(--dim); font-size: .85rem; }
           <li>화면 5개: 로봇팔 랩, 공장 라인, PLC 가상 시운전, 전체 라인, 대시보드</li>
           <li>역기구학으로 로봇팔 조종, 위치를 저장해 PTP·LIN 이동과 사다리꼴 속도로 재생</li>
           <li>카메라가 만든 픽셀 이미지만 보고 불량을 판정 (오츠 이진화, 덩어리 분석)</li>
-          <li>테스트 547개, 일부러 버그를 넣어 테스트가 잡는지까지 확인</li>
+          <li>테스트 547개, push할 때마다 GitHub Actions로 자동 검사</li>
         </ul>
         <div class="how">
-          <b>만든 방식.</b> 코드는 AI 코딩 도구로 작성했고, 무엇을 만들지 정하고 결과를 확인하는 일은 직접 했습니다.
-          로봇이 병목이라는 걸 숫자로 확인하고 고치지 않고 대시보드의 병목 예시로 쓰기로 정했고,
-          4배속에서 크레인 버튼이 먹지 않는 버그를 직접 찾았습니다.
+          <b>만든 방식</b> — 코드는 AI 코딩 도구로 작성했고, 저는 아래 순서로 방향을 정하고 결과를 검증했습니다.
+          <ol>
+            <li><b>설계부터 글로.</b> 큰 기능은 만들 것과 만들지 않을 것을 설계 문서로 정하고, 작은 단계의 계획으로 쪼갠 뒤 AI에게 맡겼습니다.</li>
+            <li><b>계산은 화면과 떼어 놓기.</b> 역기구학·비전 판정·OEE를 화면 없는 순수 함수로 두어, 하나씩 따로 테스트할 수 있게 했습니다.</li>
+            <li><b>테스트로 확인하고, 그 테스트도 확인.</b> AI가 짠 코드는 테스트로 검증하고, 일부러 버그를 넣어 테스트가 잡는지 봤습니다. 못 잡으면 테스트를 고쳤습니다.</li>
+            <li><b>직접 돌려 보고 숫자로 판단.</b> 화면을 직접 써 보며 버그를 찾고, 고칠지 말지는 측정한 값으로 정했습니다.</li>
+            <li><b>결정과 실패를 기록.</b> 왜 그렇게 정했는지와 무엇에서 막혔는지를 문서로 남겼습니다.</li>
+          </ol>
         </div>
         <div class="links">
           <a class="btn main" href="https://arm-factory.vercel.app/line" target="_blank" rel="noopener">사이트 열기</a>
