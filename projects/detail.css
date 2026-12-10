@@ -1,35 +1,38 @@
 /* ═══════════════════════════════════════════════════
    프로젝트 상세 페이지 공통 스타일
-   cook-vision.html / smart-crosswalk.html 이 함께 씁니다.
+   arm-factory.html / cook-vision.html / smart-crosswalk.html 이 함께 씁니다.
 
-   ⚠️ 색상을 바꾸실 때 주의
-   아래 테마 색상값은 메인 페이지(../portfolio-minhyuk.html)의 <style> 안에도
-   똑같이 들어 있습니다. 색을 바꾸시려면 두 곳을 함께 고쳐야 색이 어긋나지 않습니다.
+   ⚠️ 색을 바꿀 때: 메인 페이지(../index.html)의 <style> 맨 위 색과
+   같은 값이어야 어긋나지 않습니다. 두 곳을 함께 고치세요.
+   (남색 #1B2430 · 산업 노랑 #F2B705 · 신호 파랑 #1F5FD1)
    ═══════════════════════════════════════════════════ */
 
-:root {
-  --bg:        #ffffff;
-  --bg-soft:   #f6f7f9;
-  --card:      #ffffff;
-  --line:      #e5e7eb;
-  --text:      #17191c;
-  --text-sub:  #5c6370;
-  --text-dim:  #8b919c;
-  --accent:    #2563eb;
-  --accent-bg: #eff4ff;
-  --shadow:    0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+:root,
+[data-theme="light"] {
+  --bg:        #F5F7FA;
+  --bg-soft:   #EBEFF4;
+  --card:      #FFFFFF;
+  --line:      #D9DFE6;
+  --text:      #1B2430;
+  --text-sub:  #3D4856;
+  --text-dim:  #5B6775;
+  --accent:    #1F5FD1;
+  --accent-bg: #E7EEFB;
+  --yellow:    #F2B705;
+  --shadow:    0 1px 0 rgba(27,36,48,.06);
 }
 [data-theme="dark"] {
-  --bg:        #0c0d10;
-  --bg-soft:   #131519;
-  --card:      #14161a;
-  --line:      #24272e;
-  --text:      #f2f3f5;
-  --text-sub:  #a2a8b4;
-  --text-dim:  #6c727e;
-  --accent:    #5b8cff;
-  --accent-bg: #16203a;
-  --shadow:    0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  --bg:        #151C24;
+  --bg-soft:   #1C252F;
+  --card:      #1C252F;
+  --line:      #2D3946;
+  --text:      #E9EEF3;
+  --text-sub:  #C2CCD6;
+  --text-dim:  #9AA7B4;
+  --accent:    #7AA7F5;
+  --accent-bg: #1F2D42;
+  --yellow:    #F2B705;
+  --shadow:    none;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -139,7 +142,7 @@ header {
   scroll-snap-align: start;
 }
 .gallery img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: 12px; border: 1px solid var(--line);
   background: var(--bg-soft); display: block;
   transition: border-color .2s ease;
@@ -152,10 +155,14 @@ header {
 
 /* ── 본문 ──────────────────────────────────────── */
 main section { padding: 40px 0; border-top: 1px solid var(--line); }
+/* section에 .wrap이 같이 붙으면 .wrap의 padding이 위아래 여백을 지워 버려서 따로 지정 */
+main section.wrap { padding-top: 40px; padding-bottom: 40px; }
 
 h2 {
-  font-size: 22px; font-weight: 700;
+  font-size: 22px; font-weight: 800;
   letter-spacing: -.03em; margin-bottom: 20px;
+  padding-left: 14px; border-left: 4px solid var(--yellow);
+  line-height: 1.3;
 }
 h3 {
   font-size: 16px; font-weight: 700;
@@ -171,13 +178,13 @@ main ul li {
 }
 main ul li::before {
   content: ""; position: absolute; left: 3px; top: 12px;
-  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+  width: 6px; height: 6px; border-radius: 50%; background: var(--yellow);
 }
 
 /* ── 정보 표 ───────────────────────────────────── */
 .info { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .info-row {
-  display: grid; grid-template-columns: 120px 1fr;
+  display: grid; grid-template-columns: 170px 1fr;
   border-bottom: 1px solid var(--line);
 }
 .info-row:last-child { border-bottom: 0; }
@@ -244,14 +251,12 @@ footer {
   font-size: 13px; color: var(--text-dim);
 }
 
-/* ── 스크롤 등장 ───────────────────────────────── */
-.reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
-}
-.reveal.on { opacity: 1; transform: none; }
+/* ── 스크롤 등장 효과는 쓰지 않음 (움직임은 메인 첫 화면 로봇팔 한 곳만) ── */
+.reveal { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* 키보드로 이동할 때 초점 표시 */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }

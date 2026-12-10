@@ -5,11 +5,9 @@
 // ── 1. 테마 전환 ────────────────────────────────
 (function () {
   var root = document.documentElement;
-  var saved = localStorage.getItem('theme');
-  if (saved) {
-    root.dataset.theme = saved;
-  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-    root.dataset.theme = 'light';
+  // 처음 오면 컴퓨터 설정을 따름 (페이지 머리의 작은 스크립트가 이미 정해 둠)
+  if (!root.dataset.theme) {
+    root.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   var btn = document.getElementById('themeBtn');
