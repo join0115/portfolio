@@ -13,6 +13,12 @@ portfolio-split.html
 portfolio-spec.md
 notion-content.md
 
+# PDF 만들 때 생기는 중간 파일 — 최종 PDF만 남기면 됩니다
+.pdf-build/
+
+# 사이트 통째 인쇄판 PDF(7MB) — 내 컴퓨터에만. 공개는 문서판(조원근_포트폴리오_문서.pdf)만
+조원근_포트폴리오.pdf
+
 # 운영체제가 자동으로 만드는 파일
 Thumbs.db
 desktop.ini

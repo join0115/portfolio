@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조원근 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ═══════════════════════════════════════════════════════
+   PDF 문서용 포트폴리오
+   ───────────────────────────────────────────────────────
+   지원서에 첨부할 PDF를 만들기 위한 전용 문서입니다.
+   웹사이트(index.html)와 별개 파일이며, 서로 영향을 주지 않습니다.
+   A4 인쇄 기준으로 만들어져 화면에서도 같은 모양으로 보입니다.
+   ═══════════════════════════════════════════════════════ */
+
+@page { size: A4; margin: 15mm 14mm; }
+
+:root {
+  --text:     #15181c;
+  --text-sub: #474d57;
+  --text-dim: #797f8a;
+  --line:     #d9dce1;
+  --line-sub: #eceef1;
+  --accent:   #1a4fd0;
+  --bg-soft:  #f5f7f9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Pretendard", -apple-system, system-ui, "맑은 고딕", sans-serif;
+  color: var(--text);
+  background: #fff;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 185mm; margin: 0 auto; padding: 10mm 6mm; }
+
+a { color: inherit; text-decoration: none; }
+
+
+/* ── 1. 이름 머리글 ─────────────────────────────── */
+.masthead {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--text);
+}
+.masthead h1 {
+  font-size: 26pt; font-weight: 800; letter-spacing: -.04em; line-height: 1.1;
+}
+.masthead .role {
+  font-size: 11pt; font-weight: 600; color: var(--accent); margin-top: 3px;
+}
+.masthead .contact {
+  text-align: right; font-size: 9.5pt; color: var(--text-sub); line-height: 1.8;
+  white-space: nowrap;
+}
+.masthead .contact a { text-decoration: underline; text-underline-offset: 2px; }
+
+
+/* ── 2. 섹션 ───────────────────────────────────── */
+section { margin-top: 24px; break-inside: avoid; }
+
+h2 {
+  font-size: 11pt; font-weight: 800; letter-spacing: -.01em;
+  padding-bottom: 5px; margin-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+h2 .en {
+  font-size: 8pt; font-weight: 600; color: var(--text-dim);
+  letter-spacing: .09em; margin-left: 7px;
+}
+
+
+/* ── 3. 정보 표 (인적사항·학력·자격) ──────────────── */
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left; vertical-align: top;
+  padding: 8px 8px; border-bottom: 1px solid var(--line-sub);
+  font-size: 9.8pt;
+}
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+th {
+  width: 26mm; font-weight: 600; color: var(--text-dim);
+  white-space: nowrap;
+}
+td b { font-weight: 600; }
+td .sub { color: var(--text-sub); }
+td .dim { color: var(--text-dim); font-size: 9.2pt; }
+
+
+/* ── 4. 기술 스택 ──────────────────────────────── */
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 20px; }
+.skill-row { display: flex; gap: 9px; align-items: baseline; }
+.skill-row .cat {
+  width: 24mm; flex-shrink: 0; font-size: 8.8pt; font-weight: 700;
+  color: var(--text-dim); letter-spacing: .02em;
+}
+.skill-row .list { font-size: 9.6pt; color: var(--text-sub); }
+
+
+/* ── 5. 프로젝트 ───────────────────────────────── */
+.proj { margin-bottom: 16px; break-inside: avoid; }
+.proj:last-child { margin-bottom: 0; }
+
+.proj-head {
+  display: flex; align-items: baseline; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 3px;
+}
+.proj-head h3 {
+  font-size: 12.5pt; font-weight: 800; letter-spacing: -.025em;
+}
+.tag {
+  font-size: 7.8pt; font-weight: 700; padding: 1.5px 6px; border-radius: 3px;
+  background: #e8eeff; color: var(--accent);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.tag.gray { background: var(--bg-soft); color: var(--text-dim); }
+
+.proj-meta {
+  font-size: 9pt; color: var(--text-dim); margin-bottom: 6px;
+}
+.proj-meta b { color: var(--text-sub); font-weight: 600; }
+.proj-meta .sep { margin: 0 6px; color: var(--line); }
+
+.proj-desc {
+  font-size: 9.8pt; color: var(--text-sub); margin-bottom: 7px;
+}
+
+.proj ul { list-style: none; margin-bottom: 7px; }
+.proj li {
+  font-size: 9.6pt; color: var(--text-sub);
+  padding-left: 11px; position: relative; margin-bottom: 2px;
+}
+.proj li::before {
+  content: ""; position: absolute; left: 0; top: 7.5px;
+  width: 3px; height: 3px; border-radius: 50%; background: var(--text-dim);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.proj li b { color: var(--text); font-weight: 600; }
+
+.stack {
+  font-size: 8.8pt; color: var(--text-dim);
+  padding: 5px 9px; background: var(--bg-soft); border-radius: 4px;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.stack b { color: var(--text-sub); font-weight: 700; margin-right: 5px; }
+
+.limit {
+  font-size: 8.8pt; color: var(--text-dim);
+  margin-top: 5px; padding-left: 9px; border-left: 2px solid var(--line);
+}
+.limit b { color: var(--text-sub); font-weight: 700; }
+
+.links { font-size: 9pt; margin-top: 5px; }
+.links a {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+  margin-right: 12px;
+}
+
+
+/* ── 6. 바닥글 ─────────────────────────────────── */
+footer {
+  margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line);
+  font-size: 8.5pt; color: var(--text-dim); text-align: center;
+}
+
+@media print {
+  .page { padding: 0; max-width: none; }
+  section { margin-top: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ 이름 · 연락처 ══ -->
+  <div class="masthead">
+    <div>
+      <h1>조원근</h1>
+      <div class="role">로봇 소프트웨어 엔지니어</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:join0115@naver.com">join0115@naver.com</a><br>
+      <a href="https://github.com/join0115">github.com/join0115</a>
+    </div>
+  </div>
+
+
+  <!-- ══ 인적사항 ══ -->
+  <section>
+    <h2>인적사항<span class="en">PROFILE</span></h2>
+    <table>
+      <tr>
+        <th>성명</th>
+        <td><b>조원근</b> <span class="dim">(Jo Won Geun)</span></td>
+      </tr>
+      <tr>
+        <th>전공</th>
+        <td>대진대학교 휴먼로봇융합전공 <span class="dim">학사</span></td>
+      </tr>
+      <tr>
+        <th>이메일</th>
+        <td>join0115@naver.com</td>
+      </tr>
+      <tr>
+        <th>GitHub</th>
+        <td>github.com/join0115</td>
+      </tr>
+    </table>
+  </section>
+
+
+  <!-- ══ 학력 및 교육 ══ -->
+  <section>
+    <h2>학력 및 교육<span class="en">EDUCATION</span></h2>
+    <table>
+      <tr>
+        <th>2019.03 — 2025.02</th>
+        <td>
+          <b>대진대학교 휴먼로봇융합전공</b> <span class="sub">학사 졸업</span><br>
+          <span class="dim">학점 3.87 / 4.5 · Python · C · Java 프로그래밍</span>
+        </td>
+      </tr>
+      <tr>
+        <th>2025.12 — 2026.07</th>
+        <td>
+          <b>AIoT를 이용한 빅데이터 분석 산업솔루션 개발 취업연계 부트캠프</b><br>
+          <span class="dim">(주)삼성에이엑스아이 · FastAPI 백엔드 개발, VirtualBox 가상환경 구축</span>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+
+  <!-- ══ 자격 ══ -->
+  <section>
+    <h2>자격<span class="en">CERTIFICATION</span></h2>
+    <table>
+      <tr>
+        <th>2025.12.02</th>
+        <td>컴퓨터활용능력 2급 <span class="dim">· 대한상공회의소</span></td>
+      </tr>
+      <tr>
+        <th>2023.08.22</th>
+        <td>운전면허 2종 <span class="dim">· 경기도북부경찰청</span></td>
+      </tr>
+    </table>
+  </section>
+
+
+  <!-- ══ 기술 스택 ══ -->
+  <section>
+    <h2>기술 스택<span class="en">SKILLS</span></h2>
+    <div class="skills">
+      <div class="skill-row">
+        <span class="cat">Languages</span>
+        <span class="list">Python · C · Java</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">Robotics</span>
+        <span class="list">ROS2 Humble · Nav2 · Gazebo · SLAM</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">Vision / AI</span>
+        <span class="list">YOLOv5 · YOLO11 · ByteTrack · PyTorch · OpenCV</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">Backend</span>
+        <span class="list">FastAPI · WebSocket · MySQL</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">Embedded</span>
+        <span class="list">Jetson Nano · Raspberry Pi · Python Socket(TCP)</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">3D Modeling</span>
+        <span class="list">Fusion 360 · CATIA</span>
+      </div>
+      <div class="skill-row">
+        <span class="cat">Tools / Env</span>
+        <span class="list">Ubuntu 22.04 · Git · VirtualBox · VS Code</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ 프로젝트 1 — 자율 순찰 로봇 ══ -->
+  <section>
+    <h2>프로젝트<span class="en">PROJECTS</span></h2>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>자율 순찰 로봇 시스템</h3>
+        <span class="tag gray">개인 프로젝트</span>
+      </div>
+      <div class="proj-meta">
+        <b>인원</b> 1명<span class="sep">|</span>
+        <b>역할</b> 지도 생성부터 경로 계획, 모니터링 화면까지 전 과정
+      </div>
+      <p class="proj-desc">
+        Gazebo 시뮬레이터 안에서 TurtleBot3가 정해진 경유지를 돌며 순찰합니다.
+        가는 길에 장애물이 나타나면 그때그때 경로를 다시 짜고, 로봇 상태는 웹 화면에서
+        실시간으로 확인할 수 있습니다.
+      </p>
+      <ul>
+        <li><b>slam_toolbox</b>로 처음 보는 환경의 지도를 자동 생성 (SLAM)</li>
+        <li><b>ROS2 Action</b> 기반으로 4개 경유지를 무한 반복 순찰</li>
+        <li>주행 중 장애물을 만나면 <b>실시간 경로 재계획</b></li>
+        <li><b>FastAPI + WebSocket</b>으로 로봇 상태를 웹에서 실시간 모니터링</li>
+      </ul>
+      <div class="stack">
+        <b>기술</b> ROS2 Humble · Nav2 · Gazebo · SLAM · FastAPI · WebSocket · Python · Ubuntu 22.04
+      </div>
+      <div class="links">
+        <a href="https://github.com/join0115/patrol-robot">github.com/join0115/patrol-robot</a>
+      </div>
+    </div>
+
+
+    <!-- ══ 프로젝트 2 — 시각장애인용 요리 보조 안경 ══ -->
+    <div class="proj">
+      <div class="proj-head">
+        <h3>시각장애인용 요리 보조 안경</h3>
+        <span class="tag">특허 출원</span>
+        <span class="tag gray">캡스톤 디자인 · 졸업작품</span>
+      </div>
+      <div class="proj-meta">
+        <b>인원</b> 4명<span class="sep">|</span>
+        <b>역할</b> YOLOv5 학습 · 보드 간 통신 구조 · 프레임 설계와 3D 프린팅
+      </div>
+      <p class="proj-desc">
+        안경에 달린 카메라로 조리대 위 재료를 인식하고, "빵 어디 있어?"라고 물으면
+        손을 기준으로 몇 시 방향에 있는지 음성으로 알려주는 장치입니다.
+        시각장애인이 다른 사람 도움 없이 요리할 수 있게 하는 것이 목표였습니다.
+      </p>
+      <ul>
+        <li>재료 이미지를 직접 모아 라벨링하고 <b>YOLOv5 커스텀 학습</b> (재료 7종 + 손)</li>
+        <li>손 위치를 기준으로 재료가 <b>몇 시 방향</b>에 있는지 계산해 음성 안내</li>
+        <li>영상 처리는 <b>Jetson Nano</b>, 음성 입출력은 <b>Raspberry Pi</b>로 분리해 소켓(TCP)으로 연결</li>
+        <li><b>Google Cloud STT + Porcupine</b> 웨이크워드로 음성 명령 처리</li>
+        <li>시중 안경에는 카메라를 붙일 자리가 없어 <b>Fusion 360</b>으로 프레임을 직접 설계해 3D 프린팅</li>
+      </ul>
+      <div class="stack">
+        <b>기술</b> YOLOv5 · PyTorch · OpenCV · Google Cloud STT · Porcupine · espeak-ng ·
+        Python Socket · Jetson Nano · Raspberry Pi · Fusion 360
+      </div>
+      <div class="limit">
+        <b>완성하지 못한 부분</b> 재료 인식, 방향 안내, 음성 처리는 각각 실제 기기에서 동작을
+        확인했지만, 셋을 하나로 묶어 웨이크워드부터 자동으로 돌아가게 만드는 마지막 통합까지는
+        가지 못했습니다. 개별 기능이 되는 것과 하나의 제품으로 도는 것은 다른 일이라는 걸
+        여기서 배웠습니다.
+      </div>
+      <div class="links">
+        <a href="https://github.com/join0115/Cook-Vision">github.com/join0115/Cook-Vision</a>
+      </div>
+    </div>
+
+
+    <!-- ══ 프로젝트 3 — 횡단보도 위험도 판단 ══ -->
+    <div class="proj">
+      <div class="proj-head">
+        <h3>횡단보도 위험도 판단 시스템</h3>
+        <span class="tag gray">개인 프로젝트</span>
+      </div>
+      <div class="proj-meta">
+        <b>인원</b> 1명<span class="sep">|</span>
+        <b>역할</b> 전 과정 단독 설계·구현
+      </div>
+      <p class="proj-desc">
+        위에서 내려다보는 CCTV 영상으로 횡단보도 위 보행자와 차량을 추적합니다.
+        보행자가 얼마나 기다렸는지, 차가 얼마나 빠르게 다가오는지를 함께 계산해
+        위험도를 0~4단계로 매기고 화면에 실시간으로 표시합니다.
+      </p>
+      <ul>
+        <li>횡단보도만 인식하도록 따로 학습시킨 <b>YOLO 모델</b>로 첫 프레임에서 위치 자동 탐지</li>
+        <li><b>ByteTrack</b>으로 사람·차량을 프레임마다 추적하며 같은 대상으로 이어붙임</li>
+        <li>보행자 대기 시간, 차량 속도·감속·접근 여부를 각각 점수화해 <b>위험도로 합산</b></li>
+        <li>탐지 · 구역 설정 · 대기 판단 · 속도 · 위험도 · 화면 표시를 <b>파일 단위로 분리</b></li>
+      </ul>
+      <div class="stack">
+        <b>기술</b> YOLO11 · ByteTrack · Ultralytics · OpenCV · Python
+      </div>
+      <div class="limit">
+        <b>남은 과제</b> 신호등 상태를 받는 자리는 만들어 뒀지만 실제 판단 로직은 아직 비어
+        있습니다. 속도 계산에 쓰는 픽셀↔미터 환산값도 실측 없이 넣은 추정치라, 화면의 km/h는
+        아직 참고용입니다.
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    조원근 · join0115@naver.com · github.com/join0115
+  </footer>
+
+</div>
+</body>
+</html>

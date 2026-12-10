@@ -1,0 +1,193 @@
+/* ═══════════════════════════════════════════════════════════
+   인쇄 / PDF 전용 스타일
+   ───────────────────────────────────────────────────────────
+   이 파일은 HTML에서 media="print" 로 연결되어 있습니다.
+   즉 브라우저가 "인쇄할 때만" 이 파일을 적용하고,
+   화면에 보이는 모양은 전혀 바꾸지 않습니다.
+
+   PDF가 이상하게 나오면 이 파일만 고치면 됩니다.
+   ═══════════════════════════════════════════════════════════ */
+
+
+/* (0) 종이 크기와 여백 ───────────────────────────────── */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+
+/* (1) 항상 흰 배경 라이트 테마로 ───────────────────────
+   사이트는 기본이 다크 테마(<html data-theme="dark">)입니다.
+   검은 배경이 그대로 인쇄되면 잉크를 다 먹고 읽기도 힘들어서,
+   색 변수들을 밝은 값으로 덮어씁니다.
+   html[data-theme="dark"] 까지 같이 적어야 다크 설정을 이깁니다. */
+:root,
+html[data-theme="dark"] {
+  --bg:        #ffffff;
+  --bg-soft:   #f6f7f9;
+  --card:      #ffffff;
+  --line:      #d8dbe0;
+  --text:      #17191c;
+  --text-sub:  #4a5059;
+  --text-dim:  #767c86;
+  --accent:    #1d4ed8;
+  --accent-bg: #eff4ff;
+  --shadow:    none;
+}
+
+html,
+body {
+  background: #ffffff !important;
+  color: #17191c !important;
+}
+
+
+/* (2) 화면에서만 필요한 것들 숨기기 ─────────────────────
+   고정 헤더와 버튼들은 인쇄하면 페이지마다 겹쳐 찍힙니다. */
+header,
+.theme-btn,
+.to-top,
+.nav,
+.nav-menu,
+.topbar,
+.back,
+.pagenav {
+  display: none !important;
+}
+
+
+/* (3) 스크롤 애니메이션 강제로 보이게 ───────────────────
+   가장 중요한 규칙입니다.
+   .reveal 요소는 평소 opacity:0 으로 숨어 있다가 스크롤해서
+   화면에 들어올 때만 나타납니다. 그대로 인쇄하면 아직 안 읽은
+   섹션이 전부 '백지'로 찍혀 나옵니다. */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 움직이는 요소는 정지 상태로 */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+
+/* (4) 사진 갤러리: 가로 스크롤 → 2열 그리드 ─────────────
+   프로젝트 상세 페이지의 갤러리는 좌우로 밀어서 보는
+   가로 스크롤 박스입니다. 인쇄하면 화면 밖 사진이 잘려서
+   8장 중 2~3장만 나옵니다. 격자로 바꿔 전부 나오게 합니다. */
+.gallery {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  overflow: visible !important;
+}
+
+.gallery figure {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+.gallery img {
+  width: 100%;
+  max-height: 68mm;
+  object-fit: contain;
+}
+
+
+/* (5) 화면용 큰 여백 줄이기 ─────────────────────────────
+   화면에서는 section 위아래 여백이 92px인데, 종이에서는
+   그만큼 비우면 쪽수만 늘어납니다. */
+section,
+main section {
+  padding: 16px 0 !important;
+}
+
+.head {
+  padding: 10px 0 18px !important;
+}
+
+.wrap {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+
+/* (6) 페이지 넘김 제어 ─────────────────────────────────
+   카드나 표가 페이지 경계에서 반쪽씩 쪼개지지 않게 합니다. */
+.card,
+.edu,
+.trouble,
+.skill-group,
+.info,
+.info-row,
+.note,
+figure,
+pre,
+article {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+h1, h2, h3,
+.sec-title,
+.sec-label,
+dt {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 프로젝트 상세 페이지는 새 쪽에서 시작 (합본 PDF에서 구분되게) */
+.head {
+  break-before: auto;
+}
+
+
+/* (7) 코드블록 줄바꿈 ──────────────────────────────────
+   코드가 한 줄로 길면 종이 오른쪽이 그냥 잘립니다. */
+pre,
+pre code,
+code {
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow: visible !important;
+}
+
+
+/* (8) 태그·칩 색은 인쇄에도 살리기 ──────────────────────
+   크롬은 기본적으로 배경색을 인쇄에서 뺍니다.
+   기술 스택 칩이나 태그는 색이 있어야 구분이 되므로 예외 처리. */
+.tag,
+.chip,
+.badge,
+.pill,
+.gpa,
+.accent,
+.link-btn.primary,
+.btn-primary {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+
+/* (9) 링크 밑줄 ────────────────────────────────────────
+   PDF에서도 눌리는 링크로 남지만, 종이로 뽑았을 때
+   어디가 링크였는지 보이도록 밑줄을 둡니다. */
+main a[href^="http"] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* (10) 그림자 제거 ────────────────────────────────────
+   인쇄하면 회색 얼룩처럼 보입니다. */
+.card,
+.edu,
+.info,
+.skill-group {
+  box-shadow: none !important;
+}
