@@ -246,6 +246,8 @@ section { padding: 56px 0; }
 .profile dt { color: var(--dim); font-size: .93rem; }
 .profile dd { color: var(--ink); }
 .profile dd small { display: block; color: var(--dim); font-size: .88rem; margin-top: 2px; }
+.profile dd.more { grid-column: 2; }
+@media (max-width: 520px) { .profile dd.more { grid-column: 1; } }
 
 .contact .mail {
   display: inline-block; font-size: clamp(1.6rem, 4.5vw, 2.8rem); font-weight: 800;
@@ -525,7 +527,10 @@ footer { padding: 32px 0 48px; color: var(--dim); font-size: .85rem; }
         <small>2019 — 2025.02 · GPA 3.87 / 4.5 · 졸업작품: 시각장애인용 요리 보조 안경</small></dd>
       <dt>교육</dt>
       <dd>삼성 AXI 부트캠프 수료
-        <small>AI 실무 직업훈련 과정 · FastAPI 백엔드 개발 · VirtualBox 가상환경 구축</small></dd>
+        <small>AIoT를 이용한 빅데이터 분석 산업솔루션 개발 취업연계 부트캠프 · (주)삼성에이엑스아이 · 2025.12 — 2026.07<br>FastAPI 백엔드 개발 · VirtualBox 가상환경 구축</small></dd>
+      <dt>자격</dt>
+      <dd>컴퓨터활용능력 2급 <small>대한상공회의소 · 2025.12.02</small></dd>
+      <dd class="more">운전면허 2종 <small>경기도북부경찰청 · 2023.08.22</small></dd>
       <dt>연락</dt>
       <dd><a href="mailto:join0115@naver.com">join0115@naver.com</a> ·
           <a href="https://github.com/join0115" target="_blank" rel="noopener">github.com/join0115</a></dd>

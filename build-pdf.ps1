@@ -7,7 +7,9 @@
 #  하는 일:
 #    1. 크롬으로 세 페이지를 각각 PDF로 뽑습니다
 #       (메인 / Cook Vision / Smart Crosswalk)
-#    2. 세 개를 하나로 합쳐 조원근_포트폴리오.pdf 를 만듭니다
+#    2. 하나로 합쳐 PDF를 만듭니다
+#       - 기본(문서판)      → 조원근_포트폴리오_문서.pdf  (사이트에서 내려받는 공개 파일)
+#       - 사이트 통째 버전 → 조원근_포트폴리오.pdf        (내 컴퓨터 전용, git에 안 올라감)
 #
 #  PDF 모양이 이상하면 print.css 만 고치고 다시 실행하면 됩니다.
 # ═══════════════════════════════════════════════════════════
@@ -17,7 +19,7 @@ $ErrorActionPreference = 'Stop'
 # 이 스크립트가 있는 폴더를 기준으로 경로를 잡습니다
 $root   = $PSScriptRoot
 $build  = Join-Path $root '.pdf-build'
-$output = Join-Path $root '조원근_포트폴리오.pdf'
+$output = Join-Path $root '조원근_포트폴리오_문서.pdf'
 
 # ── 크롬 찾기 ──────────────────────────────────────────────
 $chromeCandidates = @(
@@ -50,11 +52,13 @@ $pages = @(
   @{ Name = 'portfolio-doc'; File = 'portfolio-doc.html' }
 )
 
-# 웹사이트 전체 버전 (쓰려면 위 $pages 와 바꿔치기)
+# 웹사이트 전체 버전 (쓰려면 위 $pages 와 바꿔치기 + 아래 $output 줄의 주석도 풀기)
+# $output = Join-Path $root '조원근_포트폴리오.pdf'
 # $pages = @(
 #   @{ Name = '1-main';            File = 'index.html'                    },
-#   @{ Name = '2-cook-vision';     File = 'projects\cook-vision.html'     },
-#   @{ Name = '3-smart-crosswalk'; File = 'projects\smart-crosswalk.html' }
+#   @{ Name = '2-arm-factory';     File = 'projects\arm-factory.html'     },
+#   @{ Name = '3-cook-vision';     File = 'projects\cook-vision.html'     },
+#   @{ Name = '4-smart-crosswalk'; File = 'projects\smart-crosswalk.html' }
 # )
 
 $parts = @()

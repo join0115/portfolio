@@ -18,6 +18,7 @@ const textOf = (html) =>
 
 const PAGES = [
   'index.html',
+  'portfolio-doc.html',
   'projects/arm-factory.html',
   'projects/cook-vision.html',
   'projects/smart-crosswalk.html',
@@ -47,6 +48,11 @@ const DETAIL_RULES = {
   'projects/cook-vision.html': {
     required: ['95', 'github.com/join0115/Cook-Vision'],
     forbidden: [],
+  },
+  'portfolio-doc.html': {
+    required: ['Arm Factory', '547', '95', '62', '큰 그림은 멀리, 디테일은 가까이.', 'AI 코딩 도구 활용',
+      'github.com/join0115/Smart_Crosswalk', '컴퓨터활용능력 2급'],
+    forbidden: ['아직 비어', '직접 모아 라벨링', '일하는 태도', '보드 간 통신 구조'],
   },
   'projects/smart-crosswalk.html': {
     required: ['62', 'github.com/join0115/Smart_Crosswalk'],

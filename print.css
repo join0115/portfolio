@@ -17,7 +17,7 @@
 
 
 /* (1) 항상 흰 배경 라이트 테마로 ───────────────────────
-   사이트는 기본이 다크 테마(<html data-theme="dark">)입니다.
+   사이트를 어두운 판으로 보고 있을 때(<html data-theme="dark">) 인쇄해도
    검은 배경이 그대로 인쇄되면 잉크를 다 먹고 읽기도 힘들어서,
    색 변수들을 밝은 값으로 덮어씁니다.
    html[data-theme="dark"] 까지 같이 적어야 다크 설정을 이깁니다. */
@@ -33,6 +33,13 @@ html[data-theme="dark"] {
   --accent:    #1d4ed8;
   --accent-bg: #eff4ff;
   --shadow:    none;
+  /* 메인 페이지(index.html)가 쓰는 색 이름 */
+  --surface:   #ffffff;
+  --ink:       #1B2430;
+  --dim:       #5B6775;
+  --blue:      #1F5FD1;
+  --blue-soft: #E7EEFB;
+  --yellow:    #F2B705;
 }
 
 html,
@@ -51,6 +58,8 @@ header,
 .nav-menu,
 .topbar,
 .back,
+.skip,
+.arm-stage figcaption,
 .pagenav {
   display: none !important;
 }
@@ -120,6 +129,8 @@ main section {
 /* (6) 페이지 넘김 제어 ─────────────────────────────────
    카드나 표가 페이지 경계에서 반쪽씩 쪼개지지 않게 합니다. */
 .card,
+.row,
+.profile,
 .edu,
 .trouble,
 .skill-group,
@@ -191,3 +202,14 @@ main a[href^="http"] {
 .skill-group {
   box-shadow: none !important;
 }
+
+/* (11) 메인 페이지 첫 화면 — 종이에서는 짧게 ───────────────
+   로봇팔 그림은 멈춘 자세 그대로 찍힙니다. */
+.hero { padding: 0 0 8mm !important; }
+.hero h1 { font-size: 64pt !important; }
+.arm-stage svg { max-height: 60mm; }
+.feature { grid-template-columns: 1fr 1fr !important; padding: 12px !important; }
+.row { grid-template-columns: 45mm 1fr !important; padding: 12px 0 !important; }
+.btn { border: 1px solid #d8dbe0 !important; background: #fff !important; color: #1B2430 !important; }
+.hero .wrap { grid-template-columns: 1fr 1fr !important; align-items: center !important; }
+article.feature { break-inside: auto !important; page-break-inside: auto !important; }
