@@ -323,43 +323,7 @@ footer {
       </div>
     </div>
 
-    <!-- 2. 자율 순찰 로봇 -->
-    <div class="proj">
-      <div class="proj-head">
-        <h3>자율 순찰 로봇</h3>
-        <span class="tag gray">개인 프로젝트 · AI 코딩 도구 활용</span>
-      </div>
-      <div class="proj-body">
-        <div>
-        <p class="proj-desc">
-        Gazebo 시뮬레이터 안에서 TurtleBot3가 경유지 4곳을 돌며 순찰합니다.
-        장애물이 나타나면 경로를 다시 짜고, 로봇 상태는 웹 화면에서 실시간으로 봅니다.
-      </p>
-      <ul>
-        <li><b>slam_toolbox</b>로 지도 생성, <b>Nav2 Action</b>으로 경유지 반복 순찰</li>
-        <li><b>FastAPI + WebSocket</b>으로 순찰 상태·성공률 모니터링</li>
-        <li>순찰 판단을 ROS와 떼어 낸 순수 로직으로 분리하고 <b>테스트 40개</b></li>
-        <li>CI에서 ROS2 Humble 컨테이너로 빌드·실행까지 확인, 도착 실패를 '도착'으로 기록하던 버그 등 수정</li>
-      </ul>
-        </div>
-        <figure class="shot"><svg viewBox="0 0 400 260" role="img" aria-label="순찰 경로 그림">
-          <rect width="400" height="260" fill="#fff"/>
-          <rect x="80" y="50" width="240" height="160" rx="8" fill="none" stroke="#d9dce1" stroke-width="3" stroke-dasharray="8 8"/>
-          <rect x="176" y="106" width="48" height="48" rx="6" fill="#d9dce1"/>
-          <g fill="#1F5FD1"><circle cx="80" cy="50" r="9"/><circle cx="320" cy="50" r="9"/><circle cx="320" cy="210" r="9"/><circle cx="80" cy="210" r="9"/></g>
-          <circle cx="200" cy="50" r="14" fill="#F2B705"/>
-          <g fill="#797f8a" font-size="16" font-family="Pretendard, sans-serif"><text x="62" y="36">1</text><text x="330" y="36">2</text><text x="330" y="240">3</text><text x="62" y="240">4</text></g>
-        </svg><figcaption>경유지 4곳 순찰과 장애물 회피 (구조 그림)</figcaption></figure>
-      </div>
-      <div class="stack">
-        <b>기술</b> ROS2 Humble · Nav2 · Gazebo · SLAM · FastAPI · WebSocket · Python · Ubuntu 22.04
-      </div>
-      <div class="links">
-        <a href="https://github.com/join0115/patrol-robot">github.com/join0115/patrol-robot</a>
-      </div>
-    </div>
-
-    <!-- 3. 시각장애인용 요리 보조 안경 -->
+    <!-- 2. 시각장애인용 요리 보조 안경 -->
     <div class="proj">
       <div class="proj-head">
         <h3>시각장애인용 요리 보조 안경</h3>
@@ -393,6 +357,42 @@ footer {
       </div>
       <div class="links">
         <a href="https://github.com/join0115/Cook-Vision">github.com/join0115/Cook-Vision</a>
+      </div>
+    </div>
+
+    <!-- 3. 자율 순찰 로봇 -->
+    <div class="proj">
+      <div class="proj-head">
+        <h3>자율 순찰 로봇</h3>
+        <span class="tag gray">개인 프로젝트 · AI 코딩 도구 활용</span>
+      </div>
+      <div class="proj-body">
+        <div>
+        <p class="proj-desc">
+        Gazebo 시뮬레이터 안에서 TurtleBot3가 경유지 4곳을 돌며 순찰합니다.
+        장애물이 나타나면 경로를 다시 짜고, 로봇 상태는 웹 화면에서 실시간으로 봅니다.
+      </p>
+      <ul>
+        <li><b>slam_toolbox</b>로 지도 생성, <b>Nav2 Action</b>으로 경유지 반복 순찰</li>
+        <li><b>FastAPI + WebSocket</b>으로 순찰 상태·성공률 모니터링</li>
+        <li>순찰 판단을 ROS와 떼어 낸 순수 로직으로 분리하고 <b>테스트 40개</b></li>
+        <li>CI에서 ROS2 Humble 컨테이너로 빌드·실행까지 확인, 도착 실패를 '도착'으로 기록하던 버그 등 수정</li>
+      </ul>
+        </div>
+        <figure class="shot"><svg viewBox="0 0 400 260" role="img" aria-label="순찰 경로 그림">
+          <rect width="400" height="260" fill="#fff"/>
+          <rect x="80" y="50" width="240" height="160" rx="8" fill="none" stroke="#d9dce1" stroke-width="3" stroke-dasharray="8 8"/>
+          <rect x="176" y="106" width="48" height="48" rx="6" fill="#d9dce1"/>
+          <g fill="#1F5FD1"><circle cx="80" cy="50" r="9"/><circle cx="320" cy="50" r="9"/><circle cx="320" cy="210" r="9"/><circle cx="80" cy="210" r="9"/></g>
+          <circle cx="200" cy="50" r="14" fill="#F2B705"/>
+          <g fill="#797f8a" font-size="16" font-family="Pretendard, sans-serif"><text x="62" y="36">1</text><text x="330" y="36">2</text><text x="330" y="240">3</text><text x="62" y="240">4</text></g>
+        </svg><figcaption>경유지 4곳 순찰과 장애물 회피 (구조 그림)</figcaption></figure>
+      </div>
+      <div class="stack">
+        <b>기술</b> ROS2 Humble · Nav2 · Gazebo · SLAM · FastAPI · WebSocket · Python · Ubuntu 22.04
+      </div>
+      <div class="links">
+        <a href="https://github.com/join0115/patrol-robot">github.com/join0115/patrol-robot</a>
       </div>
     </div>
 

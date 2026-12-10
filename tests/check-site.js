@@ -34,7 +34,7 @@ const INDEX_REQUIRED = [
 ];
 const INDEX_FORBIDDEN = ['일하는 태도', '遠', '近'];
 const PHONE = /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/;
-const PROJECT_ORDER = ['arm-factory', 'patrol-robot', 'cook-vision', 'smart-crosswalk'];
+const PROJECT_ORDER = ['arm-factory', 'cook-vision', 'patrol-robot', 'smart-crosswalk'];
 const SKILLS_MAIN = ['Python', 'C', 'Java', 'FastAPI', 'WebSocket', 'MySQL', 'Ubuntu', 'Git',
   'VirtualBox', 'Visual Studio Code', 'CATIA', 'Fusion 360'];
 const SKILLS_USED = ['ROS2', 'YOLO', 'TypeScript', 'Next.js', 'Three.js', 'Supabase', 'Vitest',

@@ -18,8 +18,8 @@ test('전화번호 모양을 잡아냄', () => {
 });
 
 test('프로젝트 순서가 바뀌면 잡아냄', () => {
-  const ok = 'data-project="arm-factory" data-project="patrol-robot" data-project="cook-vision" data-project="smart-crosswalk"';
-  const bad = 'data-project="patrol-robot" data-project="arm-factory" data-project="cook-vision" data-project="smart-crosswalk"';
+  const ok = 'data-project="arm-factory" data-project="cook-vision" data-project="patrol-robot" data-project="smart-crosswalk"';
+  const bad = 'data-project="arm-factory" data-project="patrol-robot" data-project="cook-vision" data-project="smart-crosswalk"';
   assert.equal(c.checkProjectOrder(ok).length, 0);
   assert.equal(c.checkProjectOrder(bad).length, 1);
 });

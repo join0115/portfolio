@@ -357,7 +357,6 @@ footer { padding: 32px 0 48px; color: var(--dim); font-size: .85rem; }
   <div class="wrap">
     <div class="sec-head">
       <h2>프로젝트</h2>
-      <p>최근 것부터</p>
     </div>
 
     <!-- ▼▼▼ 대표 프로젝트 — Arm Factory ▼▼▼ -->
@@ -395,6 +394,32 @@ footer { padding: 32px 0 48px; color: var(--dim); font-size: .85rem; }
     <!-- ▲▲▲ Arm Factory 끝 ▲▲▲ -->
 
     <div class="rows">
+      <!-- ▼▼▼ 시각장애인용 요리 보조 안경 ▼▼▼ -->
+      <article class="row" data-project="cook-vision">
+        <div class="pic">
+          <img src="assets/live-detection-demo.jpg" alt="Jetson Nano 화면에 실시간으로 표시된 YOLOv5 재료 탐지 결과" loading="lazy">
+        </div>
+        <div>
+          <h3>시각장애인용 요리 보조 안경</h3>
+          <div class="tags"><span class="tag">졸업작품(캡스톤 디자인)</span><span class="tag">특허 출원</span></div>
+          <p class="desc">
+            안경 카메라로 조리대 위 재료를 인식하고, "빵 어디 있어?"라고 물으면
+            손을 기준으로 몇 시 방향에 있는지 음성으로 알려 주는 장치입니다.
+          </p>
+          <p class="meta"><b>인원</b>4명 &nbsp; <b>내 역할</b>안경 프레임 설계·제작, YOLO 학습, 코드 참여</p>
+          <ul class="points">
+            <li>YOLOv5 커스텀 학습, 영상은 Jetson Nano · 음성은 Raspberry Pi로 나눠 TCP로 연결</li>
+            <li>시중 안경엔 카메라 자리가 없어 Fusion 360으로 프레임을 설계해 3D 프린팅</li>
+            <li>졸업 후 다시 정리하며 테스트 95개를 붙이고 버그 3개 수정 (방향이 180° 뒤집힘, 계란 클래스 이름 불일치, TCP 응답이 붙어 오는 문제)</li>
+          </ul>
+          <p class="left"><b>완성하지 못한 부분.</b> 재료 인식, 방향 안내, 음성 처리는 각각 실제 기기에서 확인했지만, 셋을 하나로 묶는 마지막 통합까지는 가지 못했습니다.</p>
+          <div class="links">
+            <a class="btn" href="projects/cook-vision.html">자세히 보기</a>
+            <a class="btn" href="https://github.com/join0115/Cook-Vision" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
       <!-- ▼▼▼ 자율 순찰 로봇 ▼▼▼ -->
       <article class="row" data-project="patrol-robot">
         <div class="pic">
@@ -424,32 +449,6 @@ footer { padding: 32px 0 48px; color: var(--dim); font-size: .85rem; }
           <p class="meta"><b>사용</b>ROS2 Humble, Nav2, Gazebo, Python, FastAPI</p>
           <div class="links">
             <a class="btn" href="https://github.com/join0115/patrol-robot" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ▼▼▼ 시각장애인용 요리 보조 안경 ▼▼▼ -->
-      <article class="row" data-project="cook-vision">
-        <div class="pic">
-          <img src="assets/live-detection-demo.jpg" alt="Jetson Nano 화면에 실시간으로 표시된 YOLOv5 재료 탐지 결과" loading="lazy">
-        </div>
-        <div>
-          <h3>시각장애인용 요리 보조 안경</h3>
-          <div class="tags"><span class="tag">졸업작품(캡스톤 디자인)</span><span class="tag">특허 출원</span></div>
-          <p class="desc">
-            안경 카메라로 조리대 위 재료를 인식하고, "빵 어디 있어?"라고 물으면
-            손을 기준으로 몇 시 방향에 있는지 음성으로 알려 주는 장치입니다.
-          </p>
-          <p class="meta"><b>인원</b>4명 &nbsp; <b>내 역할</b>안경 프레임 설계·제작, YOLO 학습, 코드 참여</p>
-          <ul class="points">
-            <li>YOLOv5 커스텀 학습, 영상은 Jetson Nano · 음성은 Raspberry Pi로 나눠 TCP로 연결</li>
-            <li>시중 안경엔 카메라 자리가 없어 Fusion 360으로 프레임을 설계해 3D 프린팅</li>
-            <li>졸업 후 다시 정리하며 테스트 95개를 붙이고 버그 3개 수정 (방향이 180° 뒤집힘, 계란 클래스 이름 불일치, TCP 응답이 붙어 오는 문제)</li>
-          </ul>
-          <p class="left"><b>완성하지 못한 부분.</b> 재료 인식, 방향 안내, 음성 처리는 각각 실제 기기에서 확인했지만, 셋을 하나로 묶는 마지막 통합까지는 가지 못했습니다.</p>
-          <div class="links">
-            <a class="btn" href="projects/cook-vision.html">자세히 보기</a>
-            <a class="btn" href="https://github.com/join0115/Cook-Vision" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </article>
