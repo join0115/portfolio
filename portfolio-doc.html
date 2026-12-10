@@ -85,9 +85,6 @@ h2::before {
   print-color-adjust: exact; -webkit-print-color-adjust: exact;
 }
 .how b { color: var(--text); }
-.how ol { margin: 4px 0 0; padding-left: 1.3em; }
-.proj .how li { margin: 2px 0; padding-left: 0; }
-.proj .how li::before { content: none; }
 
 
 /* ── 3. 정보 표 (인적사항·학력·자격) ──────────────── */
@@ -285,14 +282,7 @@ footer {
         <li><b>테스트 547개</b>, push할 때마다 GitHub Actions로 자동 검사</li>
       </ul>
       <div class="how">
-        <b>만든 방식</b> 코드는 AI 코딩 도구로 작성했고, 저는 아래 순서로 방향을 정하고 결과를 검증했습니다.
-        <ol>
-          <li><b>설계부터 글로.</b> 큰 기능은 만들 것과 만들지 않을 것을 설계 문서로 정하고, 작은 단계의 계획으로 쪼갠 뒤 AI에게 맡겼습니다.</li>
-          <li><b>계산은 화면과 떼어 놓기.</b> 역기구학·비전 판정·OEE를 화면 없는 순수 함수로 두어, 하나씩 따로 테스트할 수 있게 했습니다.</li>
-          <li><b>테스트로 확인하고, 그 테스트도 확인.</b> AI가 짠 코드는 테스트로 검증하고, 일부러 버그를 넣어 테스트가 잡는지 봤습니다. 못 잡으면 테스트를 고쳤습니다.</li>
-          <li><b>직접 돌려 보고 숫자로 판단.</b> 화면을 직접 써 보며 버그를 찾고, 고칠지 말지는 측정한 값으로 정했습니다.</li>
-          <li><b>결정과 실패를 기록.</b> 왜 그렇게 정했는지와 무엇에서 막혔는지를 문서로 남겼습니다.</li>
-        </ol>
+        코드는 AI 코딩 도구로 작성했고, 무엇을 만들지 정하고 결과를 직접 확인하면서 작품을 만들었습니다.
       </div>
       <div class="stack">
         <b>기술</b> TypeScript · Next.js 16 · React 19 · Three.js · Vitest · GitHub Actions · Supabase · Vercel
